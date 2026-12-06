@@ -1938,11 +1938,15 @@ function openPicker(d,keep){
 }
 function pickList(q){
   const nq=norm(q), used=new Set(Object.values(plan().days).map(e=>e.id));
-  const bf=slotOf(pickDay)==='p', all=ALL().filter(r=>(bf?r.c===BFAST:!COURSE_CATS.includes(r.c)&&r.c!==BFAST)&&timeOk(r,pickT)&&tagsOk(r,pickTags)).filter(r=>!nq||norm(r.n).includes(nq)||r.i.some(x=>norm(x[0]).includes(nq))).sort((a,b)=>a.n.localeCompare(b.n,'fr'));
+  const bf=slotOf(pickDay)==='p', ok=r=>timeOk(r,pickT)&&tagsOk(r,pickTags)&&(!nq||norm(r.n).includes(nq)||r.i.some(x=>norm(x[0]).includes(nq)));
+  const byName=(a,b)=>a.n.localeCompare(b.n,'fr');
+  const all=ALL().filter(r=>(bf?r.c===BFAST:!COURSE_CATS.includes(r.c)&&r.c!==BFAST)&&ok(r)).sort(byName);
+  /* Un déjeuner ou un dîner peut aussi être une recette du petit-déjeuner (tartines, bagels, œufs…) : elles viennent en fin de liste */
+  const brunch=bf?[]:ALL().filter(r=>r.c===BFAST&&ok(r)).sort(byName);
   const favs=all.filter(r=>isFav(r.id)), rest=all.filter(r=>!isFav(r.id));
   const row=r=>`<button class="dayopt" data-a="pick" data-id="${r.id}" data-d="${pickDay}"><b>${esc(r.n)}</b><span>${r.t} min${used.has(r.id)?', déjà prévu':''}${rateOf(r.id)==='no'?', noté jamais':''}</span></button>`;
-  if(!all.length) return `<p class="noresult">Aucune recette ne correspond.</p>`;
-  return `<div class="pick-list">${favs.length?`<div class="pick-sec">Coups de cœur</div>${favs.map(row).join('')}`:''}${rest.length?`<div class="pick-sec">${favs.length?'Toutes les autres':'Toutes les recettes'}</div>${rest.map(row).join('')}`:''}</div>`;
+  if(!all.length&&!brunch.length) return `<p class="noresult">Aucune recette ne correspond.</p>`;
+  return `<div class="pick-list">${favs.length?`<div class="pick-sec">Coups de cœur</div>${favs.map(row).join('')}`:''}${rest.length?`<div class="pick-sec">${favs.length?'Toutes les autres':'Toutes les recettes'}</div>${rest.map(row).join('')}`:''}${brunch.length?`<div class="pick-sec">Façon brunch, recettes du petit-déjeuner</div>${brunch.map(row).join('')}`:''}</div>`;
 }
 function openMove(d){
   const p=plan();
