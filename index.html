@@ -265,6 +265,9 @@ svg{display:block;flex-shrink:0}
 .free{color:var(--ink-2);font-size:15px}
 .free-acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .day.off .dcol,.day.off .free{opacity:.55}
+.day.away{background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--line) 45%,transparent) 10px 12px)}
+.day.away .dcol,.day.away .free{opacity:.6}
+.wday.away{opacity:.55}
 /* Plusieurs repas dans une journée */
 .day.multi{grid-template-columns:50px 1fr;align-items:start}
 .dslots{display:flex;flex-direction:column;min-width:0}
@@ -928,7 +931,8 @@ const BANK = [
 {id:"d30",n:"Baba au rhum",c:"Dessert",t:90,b:8,i:[["Farine",250,"g","plac"],["Œufs",4,"","cremerie"],["Beurre",80,"g","cremerie"],["Levure de boulanger",1,"sachet","epi"],["Sucre",300,"g","plac"],["Rhum",10,"cl","boisson"],["Crème liquide",20,"cl","cremerie"]],s:["Mélanger la farine, la levure, 20 g de sucre et les œufs, pétrir 5 min, puis ajouter le beurre mou. Laisser lever 1 h dans un moule à savarin beurré.","Préchauffer le four à 180 °C et enfourner 25 min.","Porter 50 cl d'eau et le reste du sucre à ébullition à puissance 9, laisser cuire 3 min, puis ajouter le rhum hors du feu.","Arroser le baba démoulé de sirop chaud à plusieurs reprises jusqu'à ce qu'il en soit gorgé. Servir avec la crème fouettée."]},
 {id:"d31",n:"Mont-Blanc en verrine",c:"Dessert",t:20,b:6,i:[["Crème de marrons",250,"g","epi"],["Mascarpone",125,"g","cremerie"],["Crème liquide",20,"cl","cremerie"],["Meringues",6,"","epi"],["Sucre",1,"c. à s.","plac"]],s:["Mélanger la crème de marrons avec le mascarpone.","Monter la crème liquide bien froide en chantilly avec le sucre.","Émietter les meringues au fond des verrines, puis alterner crème de marrons et chantilly.","Réserver au frais 1 h et servir avec quelques éclats de meringue."]},
 {id:"d32",n:"Tarte au chocolat",c:"Dessert",t:50,b:8,i:[["Pâte sablée",1,"rouleau","cremerie"],["Chocolat noir",200,"g","epi"],["Crème liquide",20,"cl","cremerie"],["Lait",10,"cl","cremerie"],["Œufs",2,"","cremerie"],["Sucre",30,"g","plac"]],s:["Préchauffer le four à 180 °C. Cuire la pâte à blanc 20 min, couverte de papier et de légumes secs.","Chauffer la crème et le lait à puissance 5, puis les verser sur le chocolat cassé et mélanger.","Ajouter les œufs battus avec le sucre.","Verser sur le fond de tarte, baisser le four à 150 °C et cuire 20 min. Servir tiède ou froid."]},
-{id:"d33",n:"Cookies aux pépites de chocolat",c:"Dessert",t:30,b:6,i:[["Farine",200,"g","plac"],["Beurre",110,"g","cremerie"],["Cassonade",120,"g","epi"],["Œufs",1,"","cremerie"],["Pépites de chocolat",150,"g","epi"],["Levure chimique",1,"sachet","epi"]],s:["Préchauffer le four à 180 °C. Mélanger le beurre mou et la cassonade, puis l'œuf.","Ajouter la farine, la levure et une pincée de sel, puis les pépites.","Former des boules et les espacer sur une plaque.","Enfourner 10 à 12 min : ils doivent rester moelleux au centre."]}
+{id:"d33",n:"Cookies aux pépites de chocolat",c:"Dessert",t:30,b:6,i:[["Farine",200,"g","plac"],["Beurre",110,"g","cremerie"],["Cassonade",120,"g","epi"],["Œufs",1,"","cremerie"],["Pépites de chocolat",150,"g","epi"],["Levure chimique",1,"sachet","epi"]],s:["Préchauffer le four à 180 °C. Mélanger le beurre mou et la cassonade, puis l'œuf.","Ajouter la farine, la levure et une pincée de sel, puis les pépites.","Former des boules et les espacer sur une plaque.","Enfourner 10 à 12 min : ils doivent rester moelleux au centre."]},
+{id:"b229",n:"Fajitas de poulet",c:"Volaille",t:25,i:[["Blancs de poulet",300,"g","viande"],["Tortillas",6,"","epi"],["Poivron rouge",1,"","leg"],["Poivron vert",1,"","leg"],["Oignon rouge",1,"","leg"],["Épices fajitas",1,"c. à s.","epi"],["Avocat",1,"","leg"],["Citron vert",1,"","leg"],["Crème fraîche",10,"cl","cremerie"],["Cheddar râpé",60,"g","cremerie"],["Huile d'olive",2,"c. à s.","plac"]],s:["Couper le poulet en lanières, les poivrons et l'oignon en fines lamelles.","Mélanger le poulet avec les épices et 1 c. à s. d'huile. Écraser l'avocat avec le jus du citron vert et une pincée de sel.","Saisir le poulet à puissance 8 pendant 5 min, le réserver, puis faire sauter les légumes dans le reste d'huile à puissance 8 pendant 5 min. Remettre le poulet 1 min.","Réchauffer les tortillas à sec à puissance 6, 30 s de chaque côté, et laisser chacun garnir les siennes de poulet, de légumes, d'avocat, de crème et de cheddar."]}
 ].map(r=>({b:2,...r}));
 
 /* =========================================================
@@ -1140,12 +1144,12 @@ function costEntry(e){ return entryIds(e).reduce((a,id)=>a+costRecipe(R(id),e.p)
 function weekBudget(p){ let t=0,n=0; Object.values(p.days).forEach(e=>{ t+=costEntry(e); n+=e.p; }); return {t,n}; }
 const euros=x=>x>=20?`${Math.round(x)} €`:`${fr(Math.round(x*10)/10)} €`;
 const perPortion=x=>`${(Math.round(x*10)/10).toFixed(2).replace('.',',')} €`;
-function budgetLine(p){ const {t,n}=weekBudget(p); if(!t) return ''; return `<p class="budget">${ico('euro',18)}<span>Budget estimé des repas : <b>environ ${euros(t)}</b>, soit ${perPortion(t/n)} par portion</span></p>`; }
+function budgetLine(p){ const {t,n}=Array.isArray(p)?p.reduce((a,x)=>({t:a.t+costEntry(x.e),n:a.n+x.e.p}),{t:0,n:0}):weekBudget(p); if(!t) return ''; return `<p class="budget">${ico('euro',18)}<span>Budget estimé des repas : <b>environ ${euros(t)}</b>, soit ${perPortion(t/n)} par portion</span></p>`; }
 
 /* Texte de la liste, pour la copier ou la partager */
 function listText(){
-  const p=plan(), ch=new Set(p.checked), list=buildList(p).filter(it=>it.ray!=='plac'&&!ch.has(it.key)&&!atHome(it.name)), {rel,range}=weekLabel();
-  let txt=`Courses (${rel.toLowerCase()}, ${range})\n`;
+  const W=curWin(), p=W.sp, ch=new Set(p.checked), list=buildListW(W).filter(it=>it.ray!=='plac'&&!ch.has(it.key)&&!atHome(it.name)), {rel,range}=weekLabel();
+  let txt=shopDay()?`Courses du ${dayDate(W.start)} (repas jusqu'au ${dayDate(W.end)})\n`:`Courses (${rel.toLowerCase()}, ${range})\n`;
   RAYON_ORDER.forEach(ray=>{ const its=list.filter(it=>it.ray===ray).map(it=>`- ${it.name}${itemQty(it)?' : '+itemQty(it):''}`).concat(p.extras.filter(x=>!x.done&&x.ray===ray).map(x=>'- '+x.t)); if(its.length) txt+=`\n${RAYONS[ray]}\n`+its.join('\n')+'\n'; });
   return txt;
 }
@@ -1416,9 +1420,23 @@ const durLabel=s=>{ const h=Math.floor(s/3600), m=Math.floor(s%3600/60); if(h) r
 /* =========================================================
    Courses
    ========================================================= */
-function buildList(p=plan()){
+/* Période de courses : du jour des courses (réglable) aux 6 jours suivants. Lundi par défaut, soit la semaine. */
+const shopDay=()=>S.settings.shopDay??0;
+function winStart(date){ const d=new Date(date); d.setHours(0,0,0,0); d.setDate(d.getDate()-(((d.getDay()+6)%7)-shopDay()+7)%7); return d; }
+const spFor=date=>plan(keyOf(mondayOf(winStart(date))));
+function shopWin(anchor){
+  const start=winStart(anchor), sp=spFor(start), entries=[];
+  for(let n=0;n<7;n++){ const d=new Date(start); d.setDate(d.getDate()+n); const wk=keyOf(mondayOf(d)), i=(d.getDay()+6)%7, p=S.plans[wk]; if(!p) continue;
+    Object.keys(p.days).filter(k=>dayIdx(k)===i&&p.days[k]&&R(p.days[k].id)).sort((a,b)=>keyRank(a)-keyRank(b)).forEach(k=>entries.push({k:/^\d+$/.test(k)?+k:k,e:p.days[k],date:d,wk})); }
+  const end=new Date(start); end.setDate(end.getDate()+6);
+  return {start,end,sp,entries};
+}
+let shopAnchor=null;
+function curWin(){ if(!shopAnchor) shopAnchor=todayIndex()>=0?new Date():new Date(curWeek); return shopWin(shopAnchor); }
+const shopPlan=()=>curWin().sp;
+function buildListFrom(entries){
   const map=new Map();
-  Object.keys(p.days).sort().forEach(d=>{ const e=p.days[d]; entryIds(e).forEach(rid=>{ const r=R(rid); const f=e.p/(r.b||2);
+  entries.forEach(({e})=>{ entryIds(e).forEach(rid=>{ const r=R(rid); const f=e.p/(r.b||2);
     r.i.forEach(([n,q,u,ray])=>{ const k=itemKey(n,u); let it=map.get(k);
       if(!it){ it={key:k,name:n,ray:ray||'epi',u:u||'',fam:famOf(u),total:0,hasQ:false,dishes:[]}; map.set(k,it); }
       if(q!=null){ it.total+= CONV[u]? q*f*CONV[u][1] : q*f; it.hasQ=true; }
@@ -1426,19 +1444,21 @@ function buildList(p=plan()){
     }); }); });
   return [...map.values()];
 }
+function buildList(p=plan()){ return buildListFrom(Object.keys(p.days).sort().map(k=>({e:p.days[k]}))); }
+const buildListW=W=>buildListFrom(W.entries);
 function itemQty(it){
   if(!it.hasQ) return '';
   if(it.fam==='g'||it.fam==='ml') return fmtBase(it.fam,it.total);
   return fmtQty(it.total,it.u,1);
 }
-function missingFor(e,p){
-  const ch=new Set(p.checked);
+function missingFor(e,p,k,date){
+  const d=date||(k!=null?dateOfDay(k):null), ch=new Set(d?spFor(d).checked:p.checked);
   const keys=[...new Set(entryIds(e).flatMap(id=>R(id).i).filter(x=>x[3]!=='plac'&&!atHome(x[0])).map(([n,,u])=>itemKey(n,u)))];
   return keys.filter(k=>!ch.has(k)).length;
 }
-function statusHtml(e,p){
+function statusHtml(e,p,k){
   if(e.done) return `<span class="st-done">Cuisiné</span>`;
-  const n=missingFor(e,p);
+  const n=missingFor(e,p,k);
   return n===0?`<span class="st-ready">Tout est acheté</span>`:`<span class="st-todo">${n} article${n>1?'s':''} à acheter</span>`;
 }
 
@@ -1470,8 +1490,9 @@ function isPast(i){ const w=keyOf(curWeek), now=keyOf(mondayOf(new Date())); if(
 function fillableDays(){ const p=plan(); return [...S.settings.days].sort().filter(d=>!p.days[d]&&!isPast(d)); }
 const lunchDays=()=>S.settings.lunch||[], bfastDays=()=>S.settings.bfast||[];
 /* Repas à remplir : dîners des jours prévus, plus déjeuners et petits-déjeuners réglés */
+const isAway=(i,p=plan())=>(p.off||[]).includes(+i);
 function fillableKeys(){ const p=plan(), out=[];
-  for(let i=0;i<7;i++){ if(isPast(i)) continue;
+  for(let i=0;i<7;i++){ if(isPast(i)||isAway(i,p)) continue;
     if(bfastDays().includes(i)&&!p.days[slotKey(i,'p')]) out.push(slotKey(i,'p'));
     if(lunchDays().includes(i)&&!p.days[slotKey(i,'m')]) out.push(slotKey(i,'m'));
     if(S.settings.days.includes(i)&&!p.days[i]) out.push(i); }
@@ -1497,10 +1518,16 @@ function render(){
   renderTabs();
 }
 function renderTabs(){
-  const p=plan(), list=buildList(p), ch=new Set(p.checked);
+  const W=shopWin(new Date()), p=W.sp, list=buildListW(W), ch=new Set(p.checked);
   const left=list.filter(it=>it.ray!=='plac'&&!atHome(it.name)&&!ch.has(it.key)).length + p.extras.filter(x=>!x.done).length;
   const t=[['accueil','Accueil','home'],['semaine','Semaine','week'],['courses','Courses','cart'],['recettes','Recettes','book']];
   $('#tabs').innerHTML=t.map(([id,l,i])=>`<button class="tab ${tab===id?'on':''}" data-a="tab" data-tab="${id}" ${tab===id?'aria-current="page"':''}>${ico(i,24)}<span>${l}</span>${id==='courses'&&left?`<span class="badge">${left}</span>`:''}</button>`).join('');
+}
+const dayDate=d=>`${DAYS[(d.getDay()+6)%7].toLowerCase()} ${d.getDate()}${d.getDate()===1?'er':''} ${MONTHS[d.getMonth()]}`;
+function shopNav(W){
+  if(!shopDay()) return weekNav().replace('data-a="week-prev"','data-a="shop-prev"').replace('data-a="week-next"','data-a="shop-next"');
+  const t=keyOf(winStart(new Date())), cur=keyOf(W.start), rel=cur===t?'Courses en cours':cur>t?'Courses suivantes':'Courses passées';
+  return `<div class="weeknav"><button class="nav-btn" data-a="shop-prev" aria-label="Courses précédentes">${ico('left',20)}</button><div class="wl"><b>${rel}</b><span>du ${dayDate(W.start)} au ${dayDate(W.end)}</span></div><button class="nav-btn" data-a="shop-next" aria-label="Courses suivantes">${ico('right',20)}</button></div>`;
 }
 function weekNav(){
   const {rel,range}=weekLabel();
@@ -1533,7 +1560,7 @@ function viewHome(){
       <div class="acts"><button class="btn btn-mustard" data-a="fill">${ico('shuffle',20)}Proposer mes repas</button></div></section>`;
   } else if(p.days[ti]||(hr<15&&(p.days[slotKey(ti,'m')]||p.days[slotKey(ti,'p')]))){
     const ns=hr<10&&p.days[slotKey(ti,'p')]?'p':hr<15&&p.days[slotKey(ti,'m')]?'m':'d', tk=slotKey(ti,ns);
-    const e=p.days[tk], r=R(e.id), n=missingFor(e,p);
+    const e=p.days[tk], r=R(e.id), n=missingFor(e,p,tk);
     h+=`<section class="tonight"><div class="when">${ns==='p'?'Ce matin':ns==='m'?'Ce midi':'Ce soir'}</div>
       ${e.label?`<h2 data-a="day-menu" data-d="${tk}">${esc(e.label)}</h2>`:`<h2 data-a="open-recipe" data-id="${r.id}" data-d="${tk}">${esc(r.n)}</h2>`}
       <div class="meta"><span>${e.label?entryIds(e).length+' plats':r.t+' min'}</span><span>${e.p} ${e.label?'personnes':'portions'}</span><span>${e.done?'Déjà cuisiné':n===0?'Tout est acheté':`${n} article${n>1?'s':''} à acheter`}</span></div>
@@ -1548,9 +1575,10 @@ function viewHome(){
   h+=`<div class="sec-head"><h2>Ta semaine</h2><button class="link" data-a="tab" data-tab="semaine">Organiser</button></div><div class="strip">`;
   for(let i=0;i<7;i++){
     const d=dateOfDay(i), e=p.days[i], past=isPast(i);
-    if(e){ const r=R(e.id), [em,col]=e.label?['🎉','#C9A44A']:(CATS[r.c]||CATS.Autre), ready=!e.done&&missingFor(e,p)===0;
+    if(e){ const r=R(e.id), [em,col]=e.label?['🎉','#C9A44A']:(CATS[r.c]||CATS.Autre), ready=!e.done&&missingFor(e,p,i)===0;
       h+=`<button class="wday ${i===ti?'today':''} ${past?'past':''}" data-a="open-recipe" data-id="${r.id}" data-d="${i}" aria-label="${DAYS[i]} : ${esc(r.n)}"><span class="wd">${DSHORT[i]}</span><span class="wn">${d.getDate()}</span><span class="wdot" style="--cat:${col}">${em}${e.done||ready?`<span class="ok" title="${e.done?'Cuisiné':'Tout est acheté'}">${ico('check',11)}</span>`:''}</span></button>`;
     } else {
+      if(isAway(i,p)){ h+=`<button class="wday away ${i===ti?'today':''}" data-a="tab" data-tab="semaine" aria-label="${DAYS[i]} : on n'est pas là"><span class="wd">${DSHORT[i]}</span><span class="wn">${d.getDate()}</span><span class="wdot free" aria-hidden="true">🧳</span></button>`; continue; }
       h+=`<button class="wday ${i===ti?'today':''} ${past?'past':''}" ${past?'disabled':`data-a="day-choose" data-d="${i}"`} aria-label="${DAYS[i]} : libre"><span class="wd">${DSHORT[i]}</span><span class="wn">${d.getDate()}</span><span class="wdot free">${past?'':ico('plus',16)}</span></button>`;
     }
   }
@@ -1558,11 +1586,11 @@ function viewHome(){
 
   h+=`</div><div class="h-shop">`;
   // Courses
-  const list=buildList(p).filter(it=>it.ray!=='plac'&&!atHome(it.name)), ch=new Set(p.checked);
-  if(list.length||p.extras.length){
-    const total=list.length+p.extras.length, done=list.filter(it=>ch.has(it.key)).length+p.extras.filter(x=>x.done).length;
-    const ready=Object.values(p.days).filter(e=>!e.done&&missingFor(e,p)===0).length, todo=Object.values(p.days).filter(e=>!e.done).length;
-    h+=`<div class="sec-head"><h2>Tes courses</h2></div><button class="shopcard" data-a="tab" data-tab="courses"><span class="sc-ico">${ico('cart',24)}</span><span class="sc-main"><b>${done===total?'Tout est dans le panier':`${total-done} article${total-done>1?'s':''} à prendre`}</b><small>${ready===0?'Aucun plat prêt à cuisiner pour l\'instant':`${ready} plat${ready>1?'s':''} sur ${todo} ${ready>1?'sont prêts':'est prêt'} à cuisiner`}</small><span class="progress"><i style="width:${Math.round(done/total*100)}%"></i></span></span>${ico('right',20)}</button>`;
+  const HW=shopWin(new Date()), sp=HW.sp, list=buildListW(HW).filter(it=>it.ray!=='plac'&&!atHome(it.name)), ch=new Set(sp.checked);
+  if(list.length||sp.extras.length){
+    const total=list.length+sp.extras.length, done=list.filter(it=>ch.has(it.key)).length+sp.extras.filter(x=>x.done).length;
+    const ready=HW.entries.filter(x=>!x.e.done&&missingFor(x.e,sp,null,x.date)===0).length, todo=HW.entries.filter(x=>!x.e.done).length;
+    h+=`<div class="sec-head"><h2>Tes courses</h2></div><button class="shopcard" data-a="go-shop"><span class="sc-ico">${ico('cart',24)}</span><span class="sc-main"><b>${done===total?'Tout est dans le panier':`${total-done} article${total-done>1?'s':''} à prendre`}</b><small>${ready===0?'Aucun plat prêt à cuisiner pour l\'instant':`${ready} plat${ready>1?'s':''} sur ${todo} ${ready>1?'sont prêts':'est prêt'} à cuisiner`}</small><span class="progress"><i style="width:${Math.round(done/total*100)}%"></i></span></span>${ico('right',20)}</button>`;
   }
 
   h+=`</div><div class="h-rate">`;
@@ -1611,9 +1639,9 @@ function viewHome(){
 }
 
 function dayMain(e,i,p){
-  if(e.label) return `<div class="dmain link" data-a="day-menu" data-d="${i}"><div class="rname">${esc(e.label)}</div><div class="rmeta"><span>${entryIds(e).length} plats</span><span>${e.p} pers.</span>${statusHtml(e,p)}</div></div>`;
+  if(e.label) return `<div class="dmain link" data-a="day-menu" data-d="${i}"><div class="rname">${esc(e.label)}</div><div class="rmeta"><span>${entryIds(e).length} plats</span><span>${e.p} pers.</span>${statusHtml(e,p,i)}</div></div>`;
   const r=R(e.id);
-  return `<div class="dmain link" data-a="open-recipe" data-id="${r.id}" data-d="${i}"><div class="rname">${esc(r.n)}</div><div class="rmeta"><span>${r.t} min</span><span>${e.p} pers.</span>${statusHtml(e,p)}${e.done?'':seasonTag(r)}</div></div>`;
+  return `<div class="dmain link" data-a="open-recipe" data-id="${r.id}" data-d="${i}"><div class="rname">${esc(r.n)}</div><div class="rmeta"><span>${r.t} min</span><span>${e.p} pers.</span>${statusHtml(e,p,i)}${e.done?'':seasonTag(r)}</div></div>`;
 }
 function slotBlock(i,sl,p,past){
   const k=slotKey(i,sl), e=p.days[k], lab=`<span class="slab"><span aria-hidden="true">${SLOTS[sl].e}</span> ${SLOTS[sl].s}</span>`;
@@ -1632,6 +1660,7 @@ function viewWeek(){
   for(let i=0;i<7;i++){
     const d=dateOfDay(i), e=p.days[i], past=isPast(i), off=past||!S.settings.days.includes(i);
     const dc=`<div class="dcol"><div class="dname">${DSHORT[i]}</div><div class="dnum">${d.getDate()}</div></div>`;
+    if(isAway(i,p)){ h+=`<div class="day away ${i===ti?'today':''}">${dc}<div class="dmain"><div class="free"><span aria-hidden="true">🧳</span> On n'est pas là</div><div class="free-acts"><button class="chip" data-a="away-off" data-d="${i}">Finalement on est là</button></div></div><span></span></div>`; continue; }
     const extra=['p','m'].filter(sl=>p.days[slotKey(i,sl)]||(!past&&(sl==='m'?lunchDays():bfastDays()).includes(i)));
     if(extra.length){ h+=`<div class="day multi ${i===ti?'today':''}">${dc}<div class="dslots">${[...extra,'d'].map(sl=>slotBlock(i,sl,p,past)).join('')}</div></div>`; continue; }
     if(e){ const r=R(e.id);
@@ -1652,19 +1681,18 @@ function viewWeek(){
 }
 
 function viewShop(){
-  const p=plan(), list=buildList(p), ch=new Set(p.checked);
-  let h=`<header class="top"><h1>Courses</h1></header>${weekNav()}`;
+  const W=curWin(), p=W.sp, list=buildListW(W), ch=new Set(p.checked), cw=keyOf(curWeek);
+  let h=`<header class="top"><h1>Courses</h1></header>${shopNav(W)}`;
   if(!list.length && !p.extras.length){
     return h+`<section class="empty"><h2>Ta liste est vide</h2><p>Elle se remplit toute seule dès que tu prévois tes repas de la semaine.</p><button class="btn btn-primary" data-a="tab" data-tab="semaine">${ico('week',20)}Planifier ma semaine</button><button class="btn btn-secondary add-daily" data-a="daily-open">${ico('plus',20)}Produits du quotidien</button></section>`;
   }
   const main=list.filter(it=>it.ray!=='plac'&&!atHome(it.name)), plac=list.filter(it=>it.ray==='plac'&&!atHome(it.name)), home=list.filter(it=>atHome(it.name));
   const total=main.length+p.extras.length, done=main.filter(it=>ch.has(it.key)).length+p.extras.filter(x=>x.done).length;
   h+=`<div class="summary"><b>${done===total&&total?'Tout est dans le panier':`${total-done} article${total-done>1?'s':''} à prendre`}</b><span>${done} sur ${total}</span></div>
-    <div class="progress"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>${budgetLine(p)}
+    <div class="progress"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>${budgetLine(W.entries)}
     <button class="btn btn-secondary btn-block add-daily" data-a="daily-open">${ico('plus',20)}Ajouter des produits du quotidien</button>`;
-  const entries=Object.keys(p.days).sort((a,b)=>keyRank(a)-keyRank(b)).map(k=>[/^\d+$/.test(k)?+k:k,p.days[k]]);
-  if(entries.length) h+=`<div class="dishes">${entries.map(([d,e])=>{ const r=R(e.id), n=missingFor(e,p);
-      return `<button class="dish ${n===0?'ready':''}" ${e.label?`data-a="day-menu" data-d="${d}"`:`data-a="open-recipe" data-id="${r.id}" data-d="${d}"`}><span><span class="nm">${esc(e.label||r.n)}</span><small>${slotShort(d)} ${n===0?'Tout est acheté':`${n} à acheter`}</small></span></button>`; }).join('')}</div>`;
+  if(W.entries.length) h+=`<div class="dishes">${W.entries.map(({k:d,e,date,wk})=>{ const r=R(e.id), n=missingFor(e,p,null,date), here=wk===cw;
+      return `<button class="dish ${n===0?'ready':''}" ${e.label&&here?`data-a="day-menu" data-d="${d}"`:`data-a="open-recipe" data-id="${r.id}" ${here?`data-d="${d}"`:''}`}><span><span class="nm">${esc(e.label||r.n)}</span><small>${DSHORT[dayIdx(d)]}. ${date.getDate()}${slotOf(d)==='d'?'':' '+SLOTS[slotOf(d)].s.toLowerCase()}, ${n===0?'Tout est acheté':`${n} à acheter`}</small></span></button>`; }).join('')}</div>`;
   h+=`<div class="shop-cols">`;
   RAYON_ORDER.forEach(ray=>{
     const items=main.filter(it=>it.ray===ray), xs=p.extras.map((x,i)=>[x,i]).filter(([x])=>x.ray===ray);
@@ -1771,7 +1799,7 @@ function openRecipe(id,d,keep,pOv,back){
 }
 
 function openDaily(keep){
-  const p=plan(), inL=t=>p.extras.some(x=>norm(x.t)===norm(t)), mo=curMonth();
+  const p=shopPlan(), inL=t=>p.extras.some(x=>norm(x.t)===norm(t)), mo=curMonth();
   const chip=(t,ray)=>{ const on=inL(t), v=ray==='leg'&&seasonKey(t), se=v&&v[2].includes(mo); return `<button class="chip ${on?'on':''} ${se&&!on?'seas':''}" data-a="daily-add" data-t="${esc(t)}" data-r="${ray}" aria-pressed="${on}">${on?ico('check',14):se?ico('leaf',14):''}${esc(t)}</button>`; };
   let h=`<h2 class="sheet-h">Produits du quotidien</h2><p class="sheet-sub">Touche un produit pour l'ajouter à ta liste, il sera rangé au bon rayon.</p>
     <form class="xform" id="xform"><input id="xin" placeholder="Autre chose ? Ex. piles, croquettes…" autocomplete="off" aria-label="Ajouter un produit"><button class="btn btn-primary btn-sm" type="submit">Ajouter</button></form>`;
@@ -1923,6 +1951,7 @@ function openDayMenu(d){
       ${addOpts}
       <div class="menu-row"><span>Portions</span><div class="stepper"><button data-a="day-p" data-d="${d}" data-v="-1" aria-label="Moins de portions">−</button><b>${e.p}</b><button data-a="day-p" data-d="${d}" data-v="1" aria-label="Plus de portions">+</button></div></div>
       <button data-a="day-done" data-d="${d}">${ico('done')}${e.done?'Remettre à cuisiner':'Marquer comme cuisiné'}</button>
+      <button data-a="away-on" data-d="${i}"><span class="emo" aria-hidden="true">🧳</span>On n'est pas là ce jour-là</button>
       <button class="danger" data-a="day-remove" data-d="${d}">${ico('trash')}Retirer du menu</button>
     </div>`,'daymenu',true);
 }
@@ -1971,6 +2000,7 @@ function openSlotAdd(i){
       ${p.days[slotKey(i,'m')]?'':row(slotKey(i,'m'),'Un déjeuner','☀️')}
       ${row(slotKey(i,'m'),'Recevoir à déjeuner','🥂','recv-open')}
       ${row(i,'Recevoir à dîner','🍷','recv-open')}
+      ${row(i,"On n'est pas là ce jour-là",'🧳','away-on')}
     </div>
     <p class="hint">Pour prévoir le midi ou le petit-déjeuner chaque semaine, règle-le dans « Repas à prévoir ».</p>
     <button class="btn btn-secondary btn-sm mt" data-a="settings">${ico('sliders',18)}Repas à prévoir</button>`,'slotadd');
@@ -2000,6 +2030,8 @@ function openSettings(){
     <div class="set-sec"><h3>Ton prénom</h3><span class="hint">Pour te saluer sur l'accueil.</span><input class="set-input" id="setName" value="${esc(st.name||'')}" placeholder="Prénom" autocomplete="given-name"></div>
     <div class="set-sec"><h3>Portions par repas</h3><span class="hint">Mets 4 pour avoir des restes à emporter le midi. Les quantités et la liste de courses s'adaptent.</span>
       <div class="set-row"><span>Par défaut</span><div class="stepper"><button data-a="set-portions" data-v="-1" aria-label="Moins">−</button><b>${st.portions}</b><button data-a="set-portions" data-v="1" aria-label="Plus">+</button></div></div></div>
+    <div class="set-sec"><h3>Jour des courses</h3><span class="hint">La liste de courses couvre les repas de ce jour-là jusqu'à la veille des courses suivantes. Par exemple, avec le dimanche : le dimanche et toute la semaine qui suit.</span>
+      <div class="daypick">${DSHORT.map((l,i)=>`<button class="chip ${shopDay()===i?'on':''}" data-a="set-shopday" data-d="${i}" aria-pressed="${shopDay()===i}">${l}</button>`).join('')}</div></div>
     <div class="set-sec"><h3>Repas à prévoir</h3><span class="hint">Les repas que l'app te propose quand tu remplis la semaine. Tu peux toujours en ajouter un à la main sur un jour.</span>
       ${[['bfast','☕ Petit-déjeuner',bfastDays()],['lunch','☀️ Déjeuner',lunchDays()],['days','🌙 Dîner',st.days]].map(([key,lab,arr])=>`<div class="slot-days"><span>${lab}</span><div class="daypick">${DSHORT.map((l,i)=>`<button class="chip ${arr.includes(i)?'on':''}" data-a="${key==='days'?'set-day':'set-slot-day'}" data-k="${key}" data-d="${i}" aria-pressed="${arr.includes(i)}">${l}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="set-sec"><h3>Apparence</h3><div class="seg">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<button class="${st.theme===v?'on':''}" data-a="set-theme" data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -2094,21 +2126,24 @@ function toggleFav(id){
   if($('#cook').classList.contains('show')) renderCook();
   if(tab==='recettes'){ $('#rlist').innerHTML=recipeList(); renderTabs(); } else render();
 }
-function readyDays(p){ return Object.keys(p.days).filter(d=>!p.days[d].done&&missingFor(p.days[d],p)===0); }
+function readyIn(W){ return W.entries.filter(x=>!x.e.done&&missingFor(x.e,W.sp,null,x.date)===0).map(x=>x.wk+'|'+x.k); }
 function toggleItem(key){
-  const p=plan(), before=new Set(readyDays(p)), s=new Set(p.checked);
+  const W=curWin(), p=W.sp, before=new Set(readyIn(W)), s=new Set(p.checked);
   s.has(key)?s.delete(key):s.add(key); p.checked=[...s]; save();
-  const fresh=readyDays(p).filter(d=>!before.has(d));
-  const main=buildList(p).filter(it=>it.ray!=='plac'&&!atHome(it.name)), allDone=main.length&&main.every(it=>s.has(it.key))&&p.extras.every(x=>x.done);
+  const fresh=readyIn(W).filter(d=>!before.has(d));
+  const main=buildListW(W).filter(it=>it.ray!=='plac'&&!atHome(it.name)), allDone=main.length&&main.every(it=>s.has(it.key))&&p.extras.every(x=>x.done);
   if(allDone) toast('Courses terminées : tout est dans le panier.');
-  else if(fresh.length) toast(`C'est bon pour « ${R(p.days[fresh[0]].id).n} » : tout est acheté.`);
+  else if(fresh.length){ const x=W.entries.find(y=>y.wk+'|'+y.k===fresh[0]); toast(`C'est bon pour « ${x.e.label||R(x.e.id).n} » : tout est acheté.`); }
   render();
 }
 
 const H={
-  'tab':a=>{ tab=a.dataset.tab; closeSheet(); window.scrollTo(0,0); render(); },
-  'week-prev':()=>{ curWeek.setDate(curWeek.getDate()-7); render(); },
-  'week-next':()=>{ curWeek.setDate(curWeek.getDate()+7); render(); },
+  'tab':a=>{ tab=a.dataset.tab; if(tab==='courses') shopAnchor=null; closeSheet(); window.scrollTo(0,0); render(); },
+  'go-shop':()=>{ tab='courses'; curWeek=mondayOf(new Date()); shopAnchor=new Date(); closeSheet(); window.scrollTo(0,0); render(); },
+  'week-prev':()=>{ curWeek.setDate(curWeek.getDate()-7); shopAnchor=null; render(); },
+  'week-next':()=>{ curWeek.setDate(curWeek.getDate()+7); shopAnchor=null; render(); },
+  'shop-prev':()=>{ const W=curWin(); shopAnchor=new Date(W.start); shopAnchor.setDate(shopAnchor.getDate()-7); render(); },
+  'shop-next':()=>{ const W=curWin(); shopAnchor=new Date(W.start); shopAnchor.setDate(shopAnchor.getDate()+7); render(); },
   'fill':()=>{ const fk=fillableKeys(), n=fillWeek(); save(); render(); toast(n?`${mealsLabel(fk,n)} proposé${n>1?'s':''}. Change ceux qui ne te tentent pas.`:'Tous les repas prévus sont déjà remplis.'); },
   'day-menu':a=>openDayMenu(dOf(a)),
   'day-suggest':a=>{ const d=dOf(a), p=plan(), old=p.days[d]; const id=suggest(d,[old&&old.id]); if(!id) return toast('Plus aucune recette disponible.'); p.days[d]={id,p:old&&!old.label?old.p:S.settings.portions}; save(); closeSheet(); render(); toast(`${whenLong(d).charAt(0).toUpperCase()+whenLong(d).slice(1)} : ${R(id).n}`); },
@@ -2117,9 +2152,14 @@ const H={
   'assign':a=>{ const d=dOf(a); plan().days[d]={id:a.dataset.id,p:detP}; save(); closeSheet(); render(); toast(`Prévu ${whenLong(d)} : ${R(a.dataset.id).n}`); },
   'aw-slot':a=>{ awSlot=a.dataset.s; openAddWeek(awId,true); },
   'slot-add':a=>openSlotAdd(dOf(a)),
+  'away-on':a=>{ const i=dayIdx(a.dataset.d), p=plan(), ks=Object.keys(p.days).filter(k=>dayIdx(k)===i);
+    if(ks.length&&!confirm(`Retirer ${ks.length>1?'les '+ks.length+' repas prévus':'le repas prévu'} ${DAYS[i].toLowerCase()} ?`)) return;
+    ks.forEach(k=>delete p.days[k]); p.off=[...new Set([...(p.off||[]),i])].sort(); save(); closeSheet(); render(); toast(`${DAYS[i]} : on n'est pas là. Aucun repas ne sera proposé.`); },
+  'away-off':a=>{ const i=dayIdx(a.dataset.d), p=plan(); p.off=(p.off||[]).filter(x=>x!==i); if(!p.off.length) delete p.off; save(); render(); toast(`${DAYS[i]} : de retour au menu.`); },
   'recv-open':a=>openReceive(dOf(a)),
   'recv-menu':a=>startMenu(a.dataset.m,ctx.recv),
   'recv-custom':()=>{ MS={n:'Repas pour recevoir',e:'🍽️',d:'',g:6,c:[],target:ctx.recv,wk:keyOf(curWeek)}; ['Entrée','Plat','Dessert'].forEach(t=>{ const id=pickCourse(t); if(id) MS.c.push([t,id]); }); renderMenu(false); },
+  'set-shopday':a=>{ S.settings.shopDay=+a.dataset.d; shopAnchor=null; save(); openSettings(); render(); toast(`Les courses se font le ${DAYS[+a.dataset.d].toLowerCase()} : la liste couvre ce jour-là et les 6 suivants.`); },
   'set-diet':a=>{ const k=a.dataset.k, s=new Set(S.settings.diet||[]); s.has(k)?s.delete(k):s.add(k); S.settings.diet=DIETS.map(x=>x[0]).filter(x=>s.has(x)); save(); openSettings(); render(); toast(s.has(k)?`Les propositions privilégient maintenant : ${DIETS.find(x=>x[0]===k)[1].toLowerCase()}.`:'Orientation retirée.'); },
   'set-slot-day':a=>{ const key=a.dataset.k, d=+a.dataset.d, s=new Set(S.settings[key]||[]); s.has(d)?s.delete(d):s.add(d); S.settings[key]=[...s].sort(); save(); openSettings(); render(); },
   'day-remove':a=>{ delete plan().days[dOf(a)]; save(); closeSheet(); render(); },
@@ -2153,16 +2193,16 @@ const H={
     plan().days[d]={id:ids[0],extra:ids.slice(1),p:MS.g,label:MS.n}; save(); closeSheet(); render();
     toast(`${MS.n} prévu le ${DAYS[d].toLowerCase()} ${dt.getDate()} ${MONTHS[dt.getMonth()]} pour ${MS.g} personnes. Les courses suivent.`); },
   'daily-open':()=>openDaily(),
-  'daily-add':a=>{ const p=plan(), t=a.dataset.t, i=p.extras.findIndex(x=>norm(x.t)===norm(t)); if(i>=0) p.extras.splice(i,1); else p.extras.push({t,done:false,ray:a.dataset.r}); save(); openDaily(true); render(); },
-  'staples-all':()=>{ const p=plan(); let n=0; S.staples.forEach(s=>{ if(!p.extras.some(x=>norm(x.t)===norm(s.t))){ p.extras.push({t:s.t,done:false,ray:s.ray}); n++; } }); save(); openDaily(true); render(); toast(n?`${n} indispensable${n>1?'s':''} ajouté${n>1?'s':''} à la liste.`:'Tes indispensables sont déjà dans la liste.'); },
-  'staple-toggle':a=>{ const x=plan().extras[+a.dataset.i], i=S.staples.findIndex(s=>norm(s.t)===norm(x.t)); if(i>=0){ S.staples.splice(i,1); toast('Retiré de tes indispensables.'); } else { S.staples.push({t:x.t,ray:x.ray}); toast('Ajouté à tes indispensables : tu pourras le remettre en un geste.'); } save(); render(); },
+  'daily-add':a=>{ const p=shopPlan(), t=a.dataset.t, i=p.extras.findIndex(x=>norm(x.t)===norm(t)); if(i>=0) p.extras.splice(i,1); else p.extras.push({t,done:false,ray:a.dataset.r}); save(); openDaily(true); render(); },
+  'staples-all':()=>{ const p=shopPlan(); let n=0; S.staples.forEach(s=>{ if(!p.extras.some(x=>norm(x.t)===norm(s.t))){ p.extras.push({t:s.t,done:false,ray:s.ray}); n++; } }); save(); openDaily(true); render(); toast(n?`${n} indispensable${n>1?'s':''} ajouté${n>1?'s':''} à la liste.`:'Tes indispensables sont déjà dans la liste.'); },
+  'staple-toggle':a=>{ const x=shopPlan().extras[+a.dataset.i], i=S.staples.findIndex(s=>norm(s.t)===norm(x.t)); if(i>=0){ S.staples.splice(i,1); toast('Retiré de tes indispensables.'); } else { S.staples.push({t:x.t,ray:x.ray}); toast('Ajouté à tes indispensables : tu pourras le remettre en un geste.'); } save(); render(); },
   'det-p':a=>{ const v=+a.dataset.v; if(ctx.d!=null&&plan().days[ctx.d]){ const e=plan().days[ctx.d]; e.p=clamp(e.p+v,1,20); save(); render(); } else detP=clamp(detP+v,1,20); openRecipe(ctx.id,ctx.d,true); },
   'fav':a=>toggleFav(a.dataset.id),
   'cook':a=>openCook(a.dataset.id,dOf(a)),
   'add-week':a=>openAddWeek(a.dataset.id),
   'toggle-item':a=>toggleItem(a.dataset.key),
-  'extra-toggle':a=>{ const x=plan().extras[+a.dataset.i]; x.done=!x.done; save(); render(); },
-  'extra-del':a=>{ plan().extras.splice(+a.dataset.i,1); save(); render(); },
+  'extra-toggle':a=>{ const x=shopPlan().extras[+a.dataset.i]; x.done=!x.done; save(); render(); },
+  'extra-del':a=>{ shopPlan().extras.splice(+a.dataset.i,1); save(); render(); },
   'copy-list':()=>{ const txt=listText();
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Liste copiée, il ne reste qu\'à la coller.'),()=>toast("La copie n'est pas possible sur ce navigateur.")); },
   'share-list':()=>{ const txt=listText();
@@ -2178,7 +2218,7 @@ const H={
   'bl-next':()=>{ const n=new Date(bilanM.getFullYear(),bilanM.getMonth()+1,1); if(n<=new Date()) { bilanM=n; openBilan(true); } },
   'imp-text':()=>{ const t=($('#imptxt')||{}).value||'', m=$('#impmsg'); const d=recipeFromText(t);
     if(d) openForm(null,false,d); else if(m) m.textContent="Je ne trouve pas la liste des ingrédients. Vérifie que le texte collé contient bien le mot « Ingrédients »."; },
-  'uncheck-all':()=>{ const p=plan(); p.checked=[]; p.extras.forEach(x=>x.done=false); save(); render(); toast('Toute la liste est décochée.'); },
+  'uncheck-all':()=>{ const p=shopPlan(); p.checked=[]; p.extras.forEach(x=>x.done=false); save(); render(); toast('Toute la liste est décochée.'); },
   'rf':a=>{ rFilter=a.dataset.f; render(); },
   'rt':a=>{ rTime=a.dataset.t; render(); },
   'pt':a=>{ pickT=a.dataset.t; openPicker(pickDay,true); },
@@ -2230,7 +2270,7 @@ document.addEventListener('submit',e=>{
     FB.signIn(em,pw).catch(err=>{ m.textContent=authMsg(err); b.disabled=false; b.textContent='Se connecter'; }); return; }
   if(e.target.id==='impform'){ e.preventDefault(); doImport(); return; }
   if(e.target.id==='fform'){ e.preventDefault(); const v=$('#fin').value; addFridge(v); const fi=$('#fin'); if(fi){ fi.value=''; fi.focus(); } return; }
-  if(e.target.id==='xform'){ e.preventDefault(); const v=$('#xin').value.trim(); if(!v) return; const p=plan(); if(!p.extras.some(x=>norm(x.t)===norm(v))) p.extras.push({t:v,done:false,ray:guessRayon(v)}); save(); if(sheetType==='daily') openDaily(true); render(); toast(`${v} ajouté à la liste.`); const xi=$('#xin'); if(xi){ xi.value=''; xi.focus(); } }
+  if(e.target.id==='xform'){ e.preventDefault(); const v=$('#xin').value.trim(); if(!v) return; const p=shopPlan(); if(!p.extras.some(x=>norm(x.t)===norm(v))) p.extras.push({t:v,done:false,ray:guessRayon(v)}); save(); if(sheetType==='daily') openDaily(true); render(); toast(`${v} ajouté à la liste.`); const xi=$('#xin'); if(xi){ xi.value=''; xi.focus(); } }
   if(e.target.id==='rform'){ e.preventDefault(); const f=new FormData(e.target), name=String(f.get('n')).trim(); if(!name) return;
     const ings=String(f.get('i')).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const p=parseLine(l); const n=p.name||l; return [n,p.q,p.u,guessRayon(n)]; });
     const steps=String(f.get('s')).split('\n').map(l=>l.trim()).filter(Boolean);
@@ -2258,11 +2298,11 @@ let SY=loadSync();
 function loadSync(){ try{ return JSON.parse(localStorage.getItem('au_menu_sync'))||{plans:{}}; }catch(e){ return {plans:{}}; } }
 function saveSync(){ try{ localStorage.setItem('au_menu_sync',JSON.stringify(SY)); }catch(e){} }
 const clean=o=>JSON.parse(JSON.stringify(o));
-function coreOf(){ return clean({custom:S.custom,favs:S.favs,staples:S.staples||[],cooked:S.cooked||{},settings:{portions:S.settings.portions,days:S.settings.days,lunch:S.settings.lunch||[],bfast:S.settings.bfast||[],diet:S.settings.diet||[]},ratings:S.ratings||{},fridge:S.fridge||[],home:S.home||[]}); }
-function planDays(p){ const d={}; for(let i=0;i<7;i++) d[i]=p.days[i]?clean(p.days[i]):null; Object.keys(p.days).filter(k=>!/^\d+$/.test(k)).sort().forEach(k=>{ d[k]=clean(p.days[k]); }); return d; }
-const planEmpty=p=>!Object.keys(p.days||{}).length&&!(p.checked||[]).length&&!(p.extras||[]).length;
+function coreOf(){ return clean({custom:S.custom,favs:S.favs,staples:S.staples||[],cooked:S.cooked||{},settings:{portions:S.settings.portions,days:S.settings.days,lunch:S.settings.lunch||[],bfast:S.settings.bfast||[],diet:S.settings.diet||[],shopDay:S.settings.shopDay??0},ratings:S.ratings||{},fridge:S.fridge||[],home:S.home||[]}); }
+function planDays(p){ const d={}; for(let i=0;i<7;i++) d[i]=p.days[i]?clean(p.days[i]):null; Object.keys(p.days).filter(k=>!/^\d+$/.test(k)).sort().forEach(k=>{ d[k]=clean(p.days[k]); }); if(p.off&&p.off.length) d.off=[...p.off].sort(); return d; }
+const planEmpty=p=>!Object.keys(p.days||{}).length&&!(p.off||[]).length&&!(p.checked||[]).length&&!(p.extras||[]).length;
 const sortedJ=a=>JSON.stringify([...(a||[])].sort());
-function remoteToPlan(d){ const p={days:{},checked:[],extras:clean(d.extras||[])}; Object.entries(d.days||{}).forEach(([i,v])=>{ if(v) p.days[i]=v; }); p.checked=Object.keys(d.checked||{}).filter(k=>d.checked[k]); return p; }
+function remoteToPlan(d){ const p={days:{},checked:[],extras:clean(d.extras||[])}; Object.entries(d.days||{}).forEach(([i,v])=>{ if(i==='off'){ if(Array.isArray(v)&&v.length) p.off=v; return; } if(v) p.days[i]=v; }); p.checked=Object.keys(d.checked||{}).filter(k=>d.checked[k]); return p; }
 function isDirtyCore(){ return JSON.stringify(coreOf())!==SY.core; }
 function isDirtyPlan(k){
   const p=S.plans[k], prev=(SY.plans||{})[k];
@@ -2316,7 +2356,7 @@ function applyRemoteCore(d){
   applying=true;
   S.custom=d.custom||[]; S.favs=d.favs||[]; S.staples=d.staples||[]; S.cooked=d.cooked||{};
   if('ratings' in d) S.ratings=d.ratings||{}; if('fridge' in d) S.fridge=d.fridge||[]; if('home' in d) S.home=d.home||[];
-  if(d.settings){ if(d.settings.portions) S.settings.portions=d.settings.portions; if(Array.isArray(d.settings.days)&&d.settings.days.length) S.settings.days=d.settings.days; if(Array.isArray(d.settings.lunch)) S.settings.lunch=d.settings.lunch; if(Array.isArray(d.settings.bfast)) S.settings.bfast=d.settings.bfast; if(Array.isArray(d.settings.diet)) S.settings.diet=d.settings.diet; }
+  if(d.settings){ if(d.settings.portions) S.settings.portions=d.settings.portions; if(Array.isArray(d.settings.days)&&d.settings.days.length) S.settings.days=d.settings.days; if(Array.isArray(d.settings.lunch)) S.settings.lunch=d.settings.lunch; if(Array.isArray(d.settings.bfast)) S.settings.bfast=d.settings.bfast; if(Array.isArray(d.settings.diet)) S.settings.diet=d.settings.diet; if(typeof d.settings.shopDay==='number') S.settings.shopDay=d.settings.shopDay; }
   SY.core=JSON.stringify(coreOf()); saveSync(); localSave(); applying=false;
   if(SY.core!==before) refreshAfterRemote();
   if(!pendingWrites) setSync(navigator.onLine?'ok':'offline');
