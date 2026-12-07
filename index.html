@@ -932,7 +932,8 @@ const BANK = [
 {id:"d31",n:"Mont-Blanc en verrine",c:"Dessert",t:20,b:6,i:[["Crème de marrons",250,"g","epi"],["Mascarpone",125,"g","cremerie"],["Crème liquide",20,"cl","cremerie"],["Meringues",6,"","epi"],["Sucre",1,"c. à s.","plac"]],s:["Mélanger la crème de marrons avec le mascarpone.","Monter la crème liquide bien froide en chantilly avec le sucre.","Émietter les meringues au fond des verrines, puis alterner crème de marrons et chantilly.","Réserver au frais 1 h et servir avec quelques éclats de meringue."]},
 {id:"d32",n:"Tarte au chocolat",c:"Dessert",t:50,b:8,i:[["Pâte sablée",1,"rouleau","cremerie"],["Chocolat noir",200,"g","epi"],["Crème liquide",20,"cl","cremerie"],["Lait",10,"cl","cremerie"],["Œufs",2,"","cremerie"],["Sucre",30,"g","plac"]],s:["Préchauffer le four à 180 °C. Cuire la pâte à blanc 20 min, couverte de papier et de légumes secs.","Chauffer la crème et le lait à puissance 5, puis les verser sur le chocolat cassé et mélanger.","Ajouter les œufs battus avec le sucre.","Verser sur le fond de tarte, baisser le four à 150 °C et cuire 20 min. Servir tiède ou froid."]},
 {id:"d33",n:"Cookies aux pépites de chocolat",c:"Dessert",t:30,b:6,i:[["Farine",200,"g","plac"],["Beurre",110,"g","cremerie"],["Cassonade",120,"g","epi"],["Œufs",1,"","cremerie"],["Pépites de chocolat",150,"g","epi"],["Levure chimique",1,"sachet","epi"]],s:["Préchauffer le four à 180 °C. Mélanger le beurre mou et la cassonade, puis l'œuf.","Ajouter la farine, la levure et une pincée de sel, puis les pépites.","Former des boules et les espacer sur une plaque.","Enfourner 10 à 12 min : ils doivent rester moelleux au centre."]},
-{id:"b229",n:"Fajitas de poulet",c:"Volaille",t:25,i:[["Blancs de poulet",300,"g","viande"],["Tortillas",6,"","epi"],["Poivron rouge",1,"","leg"],["Poivron vert",1,"","leg"],["Oignon rouge",1,"","leg"],["Épices fajitas",1,"c. à s.","epi"],["Avocat",1,"","leg"],["Citron vert",1,"","leg"],["Crème fraîche",10,"cl","cremerie"],["Cheddar râpé",60,"g","cremerie"],["Huile d'olive",2,"c. à s.","plac"]],s:["Couper le poulet en lanières, les poivrons et l'oignon en fines lamelles.","Mélanger le poulet avec les épices et 1 c. à s. d'huile. Écraser l'avocat avec le jus du citron vert et une pincée de sel.","Saisir le poulet à puissance 8 pendant 5 min, le réserver, puis faire sauter les légumes dans le reste d'huile à puissance 8 pendant 5 min. Remettre le poulet 1 min.","Réchauffer les tortillas à sec à puissance 6, 30 s de chaque côté, et laisser chacun garnir les siennes de poulet, de légumes, d'avocat, de crème et de cheddar."]}
+{id:"b229",n:"Fajitas de poulet",c:"Volaille",t:25,i:[["Blancs de poulet",300,"g","viande"],["Tortillas",6,"","epi"],["Poivron rouge",1,"","leg"],["Poivron vert",1,"","leg"],["Oignon rouge",1,"","leg"],["Épices fajitas",1,"c. à s.","epi"],["Avocat",1,"","leg"],["Citron vert",1,"","leg"],["Crème fraîche",10,"cl","cremerie"],["Cheddar râpé",60,"g","cremerie"],["Huile d'olive",2,"c. à s.","plac"]],s:["Couper le poulet en lanières, les poivrons et l'oignon en fines lamelles.","Mélanger le poulet avec les épices et 1 c. à s. d'huile. Écraser l'avocat avec le jus du citron vert et une pincée de sel.","Saisir le poulet à puissance 8 pendant 5 min, le réserver, puis faire sauter les légumes dans le reste d'huile à puissance 8 pendant 5 min. Remettre le poulet 1 min.","Réchauffer les tortillas à sec à puissance 6, 30 s de chaque côté, et laisser chacun garnir les siennes de poulet, de légumes, d'avocat, de crème et de cheddar."]},
+{id:"b230",n:"Pâtes à la feta et tomates cerises rôties",c:"Végé",t:35,i:[["Penne",180,"g","epi"],["Feta",150,"g","cremerie"],["Tomates cerises",250,"g","leg"],["Ail",1,"gousse","leg"],["Herbes de Provence",1,"c. à c.","epi"],["Basilic",1,"botte","leg"],["Huile d'olive",2,"c. à s.","plac"]],s:["Préchauffer le four à 200 °C. Poser la feta entière au centre d'un petit plat à gratin et l'entourer des tomates cerises rincées.","Ajouter l'ail pressé, les herbes de Provence et du poivre, arroser d'huile d'olive. Ne pas saler : la feta l'est déjà. Enfourner 25 min, jusqu'à ce que les tomates éclatent et que la feta soit fondante.","Pendant ce temps, porter une grande casserole d'eau salée à ébullition à puissance 9, puis cuire les pâtes à puissance 8 selon le temps indiqué, al dente. Garder une petite louche d'eau de cuisson.","À la sortie du four, écraser la feta et les tomates à la fourchette pour faire une sauce crémeuse. Ajouter les pâtes égouttées, détendre avec un peu d'eau de cuisson si besoin, mélanger et parsemer de basilic ciselé."]}
 ].map(r=>({b:2,...r}));
 
 /* =========================================================
@@ -2298,7 +2299,11 @@ let SY=loadSync();
 function loadSync(){ try{ return JSON.parse(localStorage.getItem('au_menu_sync'))||{plans:{}}; }catch(e){ return {plans:{}}; } }
 function saveSync(){ try{ localStorage.setItem('au_menu_sync',JSON.stringify(SY)); }catch(e){} }
 const clean=o=>JSON.parse(JSON.stringify(o));
-function coreOf(){ return clean({custom:S.custom,favs:S.favs,staples:S.staples||[],cooked:S.cooked||{},settings:{portions:S.settings.portions,days:S.settings.days,lunch:S.settings.lunch||[],bfast:S.settings.bfast||[],diet:S.settings.diet||[],shopDay:S.settings.shopDay??0},ratings:S.ratings||{},fridge:S.fridge||[],home:S.home||[]}); }
+/* Firestore refuse les listes dans des listes : les ingrédients partent en objets et reviennent en listes. */
+const encRec=r=>({...r,i:(r.i||[]).map(x=>Array.isArray(x)?{n:x[0],q:x[1]??null,u:x[2]??'',r:x[3]??''}:x)});
+const decRec=r=>({...r,i:(r.i||[]).map(x=>Array.isArray(x)?x:[x.n,x.q??0,x.u??'',x.r??''])});
+const decCustom=a=>(a||[]).map(decRec);
+function coreOf(){ return clean({custom:S.custom.map(encRec),favs:S.favs,staples:S.staples||[],cooked:S.cooked||{},settings:{portions:S.settings.portions,days:S.settings.days,lunch:S.settings.lunch||[],bfast:S.settings.bfast||[],diet:S.settings.diet||[],shopDay:S.settings.shopDay??0},ratings:S.ratings||{},fridge:S.fridge||[],home:S.home||[]}); }
 function planDays(p){ const d={}; for(let i=0;i<7;i++) d[i]=p.days[i]?clean(p.days[i]):null; Object.keys(p.days).filter(k=>!/^\d+$/.test(k)).sort().forEach(k=>{ d[k]=clean(p.days[k]); }); if(p.off&&p.off.length) d.off=[...p.off].sort(); return d; }
 const planEmpty=p=>!Object.keys(p.days||{}).length&&!(p.off||[]).length&&!(p.checked||[]).length&&!(p.extras||[]).length;
 const sortedJ=a=>JSON.stringify([...(a||[])].sort());
@@ -2327,7 +2332,7 @@ function schedulePush(){ if(!syncOn) return; clearTimeout(pushTimer); pushTimer=
 function pushNow(){
   pushTimer=null; if(!syncOn) return;
   const core=JSON.stringify(coreOf());
-  if(core!==SY.core){ SY.core=core; track(FB.setCore(JSON.parse(core))); }
+  if(core!==SY.core){ const was=SY.core; SY.core=core; track(new Promise(ok=>ok(FB.setCore(JSON.parse(core)))).catch(e=>{ if(SY.core===core){ SY.core=was; saveSync(); } throw e; })); }
   SY.plans=SY.plans||{};
   new Set([...Object.keys(S.plans),...Object.keys(SY.plans)]).forEach(k=>{
     const p=S.plans[k], prev=SY.plans[k];
@@ -2337,7 +2342,7 @@ function pushNow(){
     const cur=new Set(p.checked), was=new Set(pv.checked), ch={};
     cur.forEach(x=>{ if(!was.has(x)) ch[x]=true; }); was.forEach(x=>{ if(!cur.has(x)) ch[x]=false; });
     const upd={}; if(daysJ!==pv.daysJ) upd.days=days; if(exJ!==pv.exJ) upd.extras=JSON.parse(exJ); if(Object.keys(ch).length) upd.checked=ch;
-    if(Object.keys(upd).length){ SY.plans[k]={daysJ,exJ,checked:[...cur]}; track(FB.setPlan(k,upd)); }
+    if(Object.keys(upd).length){ const was=SY.plans[k], now={daysJ,exJ,checked:[...cur]}; SY.plans[k]=now; track(new Promise(ok=>ok(FB.setPlan(k,upd))).catch(e=>{ if(SY.plans[k]===now){ if(was) SY.plans[k]=was; else delete SY.plans[k]; saveSync(); } throw e; })); }
   });
   saveSync();
 }
@@ -2354,7 +2359,7 @@ function applyRemoteCore(d){
   if(!d||isDirtyCore()) return;
   const before=JSON.stringify(coreOf());
   applying=true;
-  S.custom=d.custom||[]; S.favs=d.favs||[]; S.staples=d.staples||[]; S.cooked=d.cooked||{};
+  S.custom=decCustom(d.custom); S.favs=d.favs||[]; S.staples=d.staples||[]; S.cooked=d.cooked||{};
   if('ratings' in d) S.ratings=d.ratings||{}; if('fridge' in d) S.fridge=d.fridge||[]; if('home' in d) S.home=d.home||[];
   if(d.settings){ if(d.settings.portions) S.settings.portions=d.settings.portions; if(Array.isArray(d.settings.days)&&d.settings.days.length) S.settings.days=d.settings.days; if(Array.isArray(d.settings.lunch)) S.settings.lunch=d.settings.lunch; if(Array.isArray(d.settings.bfast)) S.settings.bfast=d.settings.bfast; if(Array.isArray(d.settings.diet)) S.settings.diet=d.settings.diet; if(typeof d.settings.shopDay==='number') S.settings.shopDay=d.settings.shopDay; }
   SY.core=JSON.stringify(coreOf()); saveSync(); localSave(); applying=false;
@@ -2376,7 +2381,7 @@ function applyRemotePlans(docs,removed){
 }
 function mergeRemote(core,plans){
   if(core){
-    const byId=new Map((core.custom||[]).map(r=>[r.id,r])); S.custom.forEach(r=>{ if(!byId.has(r.id)) byId.set(r.id,r); }); S.custom=[...byId.values()];
+    const byId=new Map(decCustom(core.custom).map(r=>[r.id,r])); S.custom.forEach(r=>{ if(!byId.has(r.id)) byId.set(r.id,r); }); S.custom=[...byId.values()];
     S.favs=[...new Set([...(core.favs||[]),...S.favs])];
     const st=new Map((core.staples||[]).map(s=>[norm(s.t),s])); (S.staples||[]).forEach(s=>{ if(!st.has(norm(s.t))) st.set(norm(s.t),s); }); S.staples=[...st.values()];
     S.cooked={...(S.cooked||{}),...(core.cooked||{})};
